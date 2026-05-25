@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蜜蜂舞蹈信息传递模拟</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🐝 蜜蜂舞蹈信息传递模拟</h1>
+            <div class="score-board">
+                <span>得分: <strong id="score">0</strong></span>
+                <span>回合: <strong id="round">1</strong></span>
+            </div>
+            <div class="species-selector" style="margin-top: 15px;">
+                <label for="speciesSelect" style="font-weight: bold; margin-right: 10px;">选择蜂种:</label>
+                <select id="speciesSelect" style="padding: 8px 15px; border-radius: 20px; border: 2px solid #667eea; font-size: 14px; cursor: pointer;">
+                    <option value="WESTERN">西方蜜蜂 (Apis mellifera)</option>
+                    <option value="ASIATIC">东方蜜蜂 (Apis cerana)</option>
+                    <option value="GIANT">大蜜蜂 (Apis dorsata)</option>
+                    <option value="DWARF">小蜜蜂 (Apis florea)</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="canvas-section">
+                <h3>蜂巢观察区</h3>
+                <canvas id="hiveCanvas" width="500" height="400"></canvas>
+                <div class="dance-info">
+                    <p id="danceHint">观察侦察蜂的舞蹈，推断蜜源位置！</p>
+                </div>
+            </div>
+
+            <div class="map-section">
+                <h3>蜜源地图</h3>
+                <canvas id="mapCanvas" width="500" height="400"></canvas>
+                <div class="controls">
+                    <button id="markBtn" class="btn">标记位置</button>
+                    <button id="confirmBtn" class="btn primary">确认猜测</button>
+                    <button id="nextBtn" class="btn secondary" disabled>下一回合</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-card">
+                <h4>📚 蜜蜂舞蹈知识</h4>
+                <ul>
+                    <li><strong>圆舞:</strong> 蜜源距离蜂巢很近（< 50米），不指示方向</li>
+                    <li><strong>八字舞:</strong> 蜜源距离较远，舞蹈中轴线与垂直方向的夹角表示蜜源相对于太阳的方位</li>
+                    <li><strong>舞蹈时长:</strong> 舞蹈越快，距离越近；舞蹈越慢，距离越远</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h4>🎯 游戏说明</h4>
+                <ul>
+                    <li>观察侦察蜂的舞蹈类型、角度和时长</li>
+                    <li>在地图上点击标记你猜测的蜜源位置</li>
+                    <li>点击"确认猜测"查看结果，越接近真实位置得分越高</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="resultModal" class="modal">
+            <div class="modal-content">
+                <h2 id="resultTitle">结果</h2>
+                <p id="resultMessage"></p>
+                <p id="resultScore"></p>
+                <button id="closeModal" class="btn primary">继续</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="beeDance.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
